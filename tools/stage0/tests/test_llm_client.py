@@ -192,3 +192,14 @@ def test_summarize_groupsAndComputesStats():
     assert entry["n"] == 3
     assert entry["failed"] == 1
     assert entry["ttftMs"]["p50"] == 200
+
+
+def test_streamChat_ollamaSendsJsonSchemaFormat(stubServer):
+    schema = {"type": "object", "properties": {"a": {"type": "string"}}, "required": ["a"]}
+    llm_client.streamChat(baseUrl(stubServer), "m", MESSAGES, api="ollama", jsonSchema=schema)
+    assert stubServer.lastBodies[-1]["format"] == schema
+
+
+def test_streamChat_omitsFormatByDefault(stubServer):
+    llm_client.streamChat(baseUrl(stubServer), "m", MESSAGES, api="ollama")
+    assert "format" not in stubServer.lastBodies[-1]

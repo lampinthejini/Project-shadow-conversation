@@ -27,7 +27,7 @@ def emptyResult():
     }
 
 
-def buildRequest(baseUrl, model, messages, api, maxTokens, temperature, numCtx, seed):
+def buildRequest(baseUrl, model, messages, api, maxTokens, temperature, numCtx, seed, jsonSchema=None):
     if api == "openai":
         url = baseUrl.rstrip("/") + "/v1/chat/completions"
         body = {
@@ -48,6 +48,8 @@ def buildRequest(baseUrl, model, messages, api, maxTokens, temperature, numCtx, 
         if seed is not None:
             options["seed"] = seed
         body = {"model": model, "messages": messages, "stream": True, "options": options}
+        if jsonSchema is not None:
+            body["format"] = jsonSchema  # Ollama 구조화 출력: 응답을 이 JSON 스키마에 맞게 강제한다
     else:
         raise ValueError(f"unknown api: {api}")
     data = json.dumps(body, ensure_ascii=False).encode("utf-8")
@@ -104,13 +106,14 @@ def streamChat(
     numCtx=None,
     seed=None,
     timeoutSec=120,
+    jsonSchema=None,
 ):
     """한 번 생성하고 첫 토큰 시간(ttftMs)과 전체 시간(totalMs)을 잰다.
 
     시간은 요청을 보내기 직전부터 클라이언트 쪽에서 잰다.
     """
     result = emptyResult()
-    request = buildRequest(baseUrl, model, messages, api, maxTokens, temperature, numCtx, seed)
+    request = buildRequest(baseUrl, model, messages, api, maxTokens, temperature, numCtx, seed, jsonSchema)
     parseLine = parseOpenaiLine if api == "openai" else parseOllamaLine
     pieces = []
     start = time.perf_counter()

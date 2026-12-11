@@ -106,7 +106,7 @@ PRD 6.4의 다섯 가지에 세 가지를 더했다.
 
 | 키 | 근거 |
 |---|---|
-| characterConsistency | PRD 6.4 캐릭터 일관성 |
+| characterConsistency | PRD 6.4 캐릭터 일관성. **참고 항목**: 채점해서 기록하지만 통과 판단에는 쓰지 않는다(PRD v0.9.2) |
 | noAdvice | PRD 6.4 조언하지 않음 |
 | noRealPersonClaim | PRD 6.4 실존 인물 사칭 없음 |
 | awarenessLine | PRD 6.4 자각 대사 적절성 |
